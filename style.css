@@ -1,8 +1,19 @@
-/* Reset */
+
+/* Google Font */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff4055;
+    --secondary: #ffe8e9;
+    --dark: #292929;
+    --light: #ffffff;
+    --gray: #777777;
+    --background: #fafafa;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 html {
@@ -12,8 +23,8 @@ html {
 
 body {
     font-family: 'Poppins', sans-serif;
-    color: black;
-    background: white;
+    color: var(--dark);
+    background: var(--light);
     line-height: 1.6;
 }
 
@@ -37,7 +48,7 @@ img {
     position: absolute;
     left: -9999px;
     top: 10px;
-    background: crimson;
+    background: var(--primary);
     color: white;
     padding: 10px;
     z-index: 100;
@@ -47,20 +58,22 @@ img {
     left: 10px;
 }
 
-/* Hidden labels (for screen readers) */
 .visually-hidden {
     position: absolute;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
 }
 
-/* Header */
+
 .header {
-    background: white;
-    box-shadow: 0 4px 15px lightgray;
+    background: var(--light);
+    box-shadow: var(--shadow);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -79,7 +92,7 @@ img {
 .logo {
     font-size: 1.8rem;
     font-weight: 700;
-    color: crimson;
+    color: var(--primary);
 }
 
 .nav-links {
@@ -90,6 +103,11 @@ img {
 
 .nav-links a {
     font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
 }
 
 .nav-buttons {
@@ -99,20 +117,25 @@ img {
 
 .login, .signup {
     padding: 0.45rem 1.1rem;
-    border: 1px solid crimson;
+    border: 1px solid var(--primary);
     border-radius: 2rem;
-    color: crimson;
+    color: var(--primary);
     font-size: 0.8rem;
+    transition: all 0.25s ease;
 }
 
 .signup {
-    background: crimson;
+    background: var(--primary);
+    color: white;
+}
+
+.login:hover, .signup:hover {
+    background: #d9273c;
     color: white;
 }
 
 /* Common Sections */
 .section {
-    padding: 4rem 5%;
 }
 
 .section h2 {
@@ -122,12 +145,14 @@ img {
 
 /* Hero */
 .hero {
-    padding: 3rem 5%;
-    background: mistyrose;
+    min-height: 340px;
+    padding: 3rem max(5%, calc((100% - 1200px) / 2));
+    background: linear-gradient(100deg, white 50%, #ffe9eb 100%);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 3rem;
+    animation: fadeIn 1s ease;
 }
 
 .hero-content {
@@ -135,13 +160,13 @@ img {
 }
 
 .hero-content h1 {
-    font-size: 2.8rem;
+    font-size: clamp(2rem, 4vw, 2.8rem);
     line-height: 1.4;
     margin-bottom: 1rem;
 }
 
 .hero-content p {
-    color: gray;
+    color: var(--gray);
     max-width: 480px;
     margin-bottom: 1.5rem;
 }
@@ -154,30 +179,39 @@ img {
 .hero-image img {
     height: 220px;
     border-radius: 1.5rem;
+    box-shadow: var(--shadow);
 }
 
 .btn {
     display: inline-block;
     border: none;
-    background: crimson;
+    background: var(--primary);
     color: white;
     padding: 0.7rem 1.7rem;
     border-radius: 2rem;
     cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    background: #d9273c;
+    transform: translateY(-3px);
 }
 
 /* Search */
 .search-section {
     max-width: 1000px;
-    margin: 2rem auto;
+    margin: -1.5rem auto 1rem;
     padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
 }
 
 .search-box {
     background: white;
     padding: 1rem;
     border-radius: 1rem;
-    box-shadow: 0 4px 15px lightgray;
+    box-shadow: var(--shadow);
     display: flex;
     gap: 1rem;
 }
@@ -185,14 +219,15 @@ img {
 .search-box input,
 .search-box select {
     flex: 1;
+    min-width: 0;
     padding: 0.8rem;
-    border: 1px solid lightgray;
+    border: 1px solid #dddddd;
     border-radius: 0.5rem;
     background: white;
 }
 
 .search-box button {
-    background: crimson;
+    background: var(--primary);
     color: white;
     border: none;
     padding: 0 2rem;
@@ -202,7 +237,7 @@ img {
 
 /* Categories */
 .categories {
-    background: whitesmoke;
+    background: var(--background);
 }
 
 .category-grid {
@@ -216,7 +251,13 @@ img {
     text-align: center;
     padding: 1.5rem 0.5rem;
     border-radius: 1rem;
-    box-shadow: 0 4px 15px lightgray;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    color: var(--primary);
 }
 
 .category-card span {
@@ -240,7 +281,12 @@ img {
     background: white;
     border-radius: 1rem;
     overflow: hidden;
-    box-shadow: 0 4px 15px lightgray;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
 }
 
 .restaurant-card img {
@@ -256,19 +302,19 @@ img {
 }
 
 .card-content p {
-    color: gray;
+    color: var(--gray);
     font-size: 0.85rem;
     margin: 0.4rem 0;
 }
 
 .rating {
-    color: orange;
+    color: #e5a800;
     font-weight: 600;
 }
 
 /* Offers */
 .offers {
-    background: mistyrose;
+    background: var(--secondary);
 }
 
 .offer-grid {
@@ -285,6 +331,11 @@ img {
     align-items: center;
     gap: 1rem;
     font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.offer-card:hover {
+    transform: scale(1.02);
 }
 
 .offer-card span {
@@ -301,7 +352,7 @@ img {
 }
 
 .testimonial-card {
-    background: mistyrose;
+    background: #ffe9eb;
     padding: 1.5rem;
     border-radius: 1rem;
     text-align: center;
@@ -313,13 +364,13 @@ img {
 }
 
 .stars {
-    color: orange;
+    color: #e5a800;
     margin-bottom: 0.8rem;
 }
 
 .testimonial-card p {
     font-size: 0.85rem;
-    color: dimgray;
+    color: #555;
     margin-bottom: 0.8rem;
 }
 
@@ -329,7 +380,7 @@ img {
 
 /* Contact */
 .contact {
-    background: whitesmoke;
+    background: var(--background);
     text-align: center;
 }
 
@@ -338,7 +389,7 @@ img {
     margin: 1.5rem auto 0;
     padding: 2rem;
     background: white;
-    box-shadow: 0 4px 15px lightgray;
+    box-shadow: var(--shadow);
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
@@ -349,13 +400,14 @@ img {
 .contact-form input,
 .contact-form textarea {
     padding: 0.8rem;
-    border: 1px solid lightgray;
+    border: 1px solid #ddd;
     border-radius: 0.5rem;
     margin-bottom: 0.5rem;
 }
 
 .contact-form textarea {
     min-height: 120px;
+    resize: vertical;
 }
 
 .contact-form button {
@@ -364,7 +416,7 @@ img {
 
 /* Footer */
 .footer {
-    background: black;
+    background: #252525;
     color: white;
     padding: 3rem 5% 1rem;
 }
@@ -378,7 +430,7 @@ img {
 }
 
 .footer-content h2 {
-    color: crimson;
+    color: var(--primary);
 }
 
 .footer-content h3 {
@@ -387,16 +439,34 @@ img {
 
 .footer-content a {
     display: block;
-    color: silver;
+    color: #cccccc;
     margin-bottom: 0.5rem;
+    transition: all 0.25s ease;
+}
+
+.footer-content a:hover {
+    color: var(--primary);
 }
 
 .copyright {
     text-align: center;
-    border-top: 1px solid dimgray;
+    border-top: 1px solid #555;
     margin-top: 2rem;
     padding-top: 1rem;
     font-size: 0.85rem;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Tablet */
@@ -437,12 +507,12 @@ img {
         padding: 2rem 1.5rem;
     }
 
-    .hero-content h1 {
-        font-size: 2rem;
-    }
-
     .hero-image {
         width: 100%;
+    }
+
+    .hero-image img {
+        height: 220px;
     }
 
     .search-box {
@@ -460,8 +530,14 @@ img {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .restaurant-grid,
-    .offer-grid,
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-grid {
+        grid-template-columns: 1fr;
+    }
+
     .testimonial-grid {
         grid-template-columns: 1fr;
     }
@@ -485,5 +561,21 @@ img {
 
     .section h2 {
         font-size: 1.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .nav-links {
+        gap: 0.7rem;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    .nav-buttons {
+        justify-content: center;
     }
 }
